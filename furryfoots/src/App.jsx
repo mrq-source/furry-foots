@@ -257,27 +257,27 @@ function App() {
             </button>
             <div className="p-img-container" ref={galleryRef}>
               {galleryImages.map((image) => (
-                <div
-                  className="p-card"
-                  key={image.image}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Open ${image.alt}`}
-                  data-image-url={mediaUrl(image.image)}
-                  data-image-alt={image.alt}
-                  style={{
-                    backgroundImage: `url("${mediaUrl(image.image)}")`,
-                    backgroundPosition: image.position || 'center',
-                  }}
-                  onClick={openGalleryImage}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      openGalleryImage(event)
-                    }
-                  }}
-                />
-              ))}
+              <div
+                className="p-card"
+                key={image.image}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${image.alt}`}
+                data-image-url={mediaUrl(image.image)}
+                data-image-alt={image.alt}
+                style={{
+                  backgroundImage: `url("${mediaUrl(image.image)}")`,
+                  backgroundPosition: image.position || 'center',
+                }}
+                onClick={openGalleryImage}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    openGalleryImage(event)
+                  }
+                }}
+              />
+            ))}
             </div>
             <button
               className="p-scroll-btn p-scroll-next"
