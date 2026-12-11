@@ -762,8 +762,8 @@ button a {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: #4c4c4cbf;
-    backdrop-filter: blur(3px);
+    background: rgba(48, 57, 57, 0.58);
+    backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -780,12 +780,30 @@ button a {
     opacity: 1;
 }
 
+.overlay.open > img {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 64px);
+    max-height: calc(100dvh - 64px);
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.22s ease;
+}
+
+.overlay.visible > img {
+    transform: scale(1);
+}
+
 .overlay-close {
     position: absolute;
-    top: 22px;
+    top: 30px;
     right: 26px;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.15);
     border: 1.5px solid rgba(255, 255, 255, 0.4);
@@ -799,19 +817,22 @@ button a {
     background: rgba(255, 255, 255, 0.28);
 }
 
-#lightbox img {
+#lightbox img,
+.overlay > img {
     position: static;
     width: auto;
     height: auto;
-    max-width: min(80vw, 560px);
-    max-height: 80vh;
-    border-radius: 16px;
+    max-width: calc(100vw - 64px);
+    max-height: min(88dvh, calc(100dvh - 64px));
+    object-fit: contain;
+    border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     transform: scale(0.9);
     transition: transform 0.22s ease;
 }
 
-#lightbox.visible img {
+#lightbox.visible img,
+.overlay.visible > img {
     transform: scale(1);
 }
 
@@ -890,7 +911,7 @@ button a {
 @media (prefers-reduced-motion: reduce) {
     .marquee-track { animation: none; }
     .marquee-viewport { overflow-x: auto; }
-    .overlay, #lightbox img, .modal-card { transition: none; }
+    .overlay, #lightbox img, .overlay > img, .modal-card { transition: none; }
 }
 
 .pet-room{

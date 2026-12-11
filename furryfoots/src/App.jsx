@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import siteContent from './content/site-content.json'
+import siteContent from './content/gallary.json'
 
 import aboutImage from '../../PETSHOP/img-1.jpeg'
 import contactImage from '../../PETSHOP/img-2.jpeg'
@@ -59,7 +59,7 @@ const services = [
   },
 ]
 
-const { gallery: galleryImages, testimonials } = siteContent
+const { gallery: galleryImages } = siteContent
 
 const mediaUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 
@@ -75,8 +75,24 @@ const navigation = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [overlay, setOverlay] = useState(null)
+  const [testimonials, setTestimonials] = useState([])
   const galleryRef = useRef(null)
   const testimonialTrackRef = useRef(null)
+
+  useEffect(() => {
+    const loadTestimonials = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}content/testimonial.json`)
+        if (!response.ok) throw new Error('Unable to load testimonials')
+        const items = await response.json()
+        setTestimonials(items.filter((testimonial) => testimonial.visible))
+      } catch {
+        setTestimonials([])
+      }
+    }
+
+    loadTestimonials()
+  }, [])
 
   useEffect(() => {
     const track = testimonialTrackRef.current
@@ -93,7 +109,7 @@ function App() {
     updateOverflowButtons()
     window.addEventListener('resize', updateOverflowButtons)
     return () => window.removeEventListener('resize', updateOverflowButtons)
-  }, [])
+  }, [testimonials])
 
   useEffect(() => {
     if (!overlay) return undefined
@@ -241,27 +257,27 @@ function App() {
             </button>
             <div className="p-img-container" ref={galleryRef}>
               {galleryImages.map((image) => (
-                <div
-                  className="p-card"
-                  key={image.image}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Open ${image.alt}`}
-                  data-image-url={mediaUrl(image.image)}
-                  data-image-alt={image.alt}
-                  style={{
-                    backgroundImage: `url("${mediaUrl(image.image)}")`,
-                    backgroundPosition: image.position || 'center',
-                  }}
-                  onClick={openGalleryImage}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      openGalleryImage(event)
-                    }
-                  }}
-                />
-              ))}
+              <div
+                className="p-card"
+                key={image.image}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${image.alt}`}
+                data-image-url={mediaUrl(image.image)}
+                data-image-alt={image.alt}
+                style={{
+                  backgroundImage: `url("${mediaUrl(image.image)}")`,
+                  backgroundPosition: image.position || 'center',
+                }}
+                onClick={openGalleryImage}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    openGalleryImage(event)
+                  }
+                }}
+              />
+            ))}
             </div>
             <button
               className="p-scroll-btn p-scroll-next"
