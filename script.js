@@ -125,14 +125,6 @@ if (track) {
     const petGallery = document.querySelector('.p-img-container');
     
     if (petGallery) {
-        petGallery.querySelectorAll('.p-card').forEach(card => {
-            const match = card.className.match(/p-img-(\d+)/);
-            if (!match) return;
-
-            const imageNumber = ((Number(match[1]) - 1) % 30) + 1;
-            card.style.backgroundImage = `url("PETSHOP/img-${imageNumber}.jpeg")`;
-        });
-
         petGallery.addEventListener('click', e => {
             const card = e.target.closest('.p-card');
             if (!card) return;
