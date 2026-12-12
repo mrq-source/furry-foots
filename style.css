@@ -1169,7 +1169,7 @@ button a {
     flex: 1 1 320px;
     min-height: 380px;
     border-radius: 18px;
-    background-image: url(PETSHOP/img-2.jpeg);
+    background-image: url("PETSHOP/img-2.jpeg");
     background-size: cover;
     background-position: center -70px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
