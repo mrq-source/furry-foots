@@ -88,7 +88,6 @@ img{
 nav .logo {
     position: relative;
     display: flex;
-    padding-top: 10px;
     align-items: start;
     width: fit-content;
 }
@@ -245,12 +244,12 @@ nav i {
 
 .hero {
     width: 100dvw;
-    min-height: calc(60dvh - 16px);
+    min-height: 60dvh;
     color: var(--text);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: calc(var(--nav-height) - 28px) 1rem 2rem;
+    padding: var(--nav-height) 1rem 2rem;
     box-sizing: border-box;
 }
 
@@ -289,7 +288,7 @@ nav i {
 /* Tablet */
 @media (max-width: 768px) {
     .hero {
-        min-height: calc(50dvh - 30px);
+        min-height: 50dvh;
     }
     .hero-logo {
         width: clamp(180px, 55vw, 400px);
@@ -299,7 +298,7 @@ nav i {
 /* Mobile */
 @media (max-width: 480px) {
     .hero {
-        min-height: calc(45dvh - 20px);
+        min-height: 45dvh;
         padding-bottom: 1.5rem;
     }
     .hero-content {
@@ -762,8 +761,8 @@ button a {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(48, 57, 57, 0.58);
-    backdrop-filter: blur(6px);
+    background: #4c4c4cbf;
+    backdrop-filter: blur(3px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -780,30 +779,12 @@ button a {
     opacity: 1;
 }
 
-.overlay.open > img {
-    position: static;
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: calc(100vw - 64px);
-    max-height: calc(100dvh - 64px);
-    object-fit: contain;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    transform: scale(0.9);
-    transition: transform 0.22s ease;
-}
-
-.overlay.visible > img {
-    transform: scale(1);
-}
-
 .overlay-close {
     position: absolute;
-    top: 30px;
+    top: 22px;
     right: 26px;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.15);
     border: 1.5px solid rgba(255, 255, 255, 0.4);
@@ -817,22 +798,19 @@ button a {
     background: rgba(255, 255, 255, 0.28);
 }
 
-#lightbox img,
-.overlay > img {
+#lightbox img {
     position: static;
     width: auto;
     height: auto;
-    max-width: calc(100vw - 64px);
-    max-height: min(88dvh, calc(100dvh - 64px));
-    object-fit: contain;
-    border-radius: 20px;
+    max-width: min(80vw, 560px);
+    max-height: 80vh;
+    border-radius: 16px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     transform: scale(0.9);
     transition: transform 0.22s ease;
 }
 
-#lightbox.visible img,
-.overlay.visible > img {
+#lightbox.visible img {
     transform: scale(1);
 }
 
@@ -911,7 +889,7 @@ button a {
 @media (prefers-reduced-motion: reduce) {
     .marquee-track { animation: none; }
     .marquee-viewport { overflow-x: auto; }
-    .overlay, #lightbox img, .overlay > img, .modal-card { transition: none; }
+    .overlay, #lightbox img, .modal-card { transition: none; }
 }
 
 .pet-room{
@@ -989,49 +967,6 @@ button a {
     cursor: zoom-in;
     transition: transform 0.2s ease-in-out;
 }
-.p-img-1{background-image: url(PETSHOP/img-1.jpeg);}
-.p-img-2{background-image: url(PETSHOP/img-2.jpeg);}
-.p-img-3{background-image: url(PETSHOP/img-3.jpeg);}
-.p-img-4{background-image: url(PETSHOP/img-4.jpeg);}
-.p-img-5{background-image: url(PETSHOP/img-5.jpeg);}
-.p-img-6{background-image: url(PETSHOP/img-6.jpeg);}
-.p-img-7{background-image: url(PETSHOP/img-7.jpeg);}
-.p-img-8{background-image: url(PETSHOP/img-8.jpeg);}
-.p-img-9{background-image: url(PETSHOP/img-9.jpeg);}
-.p-img-10{background-image: url(PETSHOP/img-10.jpeg);}
-.p-img-11{background-image:url(PETSHOP/img-11.jpeg);}
-.p-img-12{background-image:url(PETSHOP/img-12.jpeg);}
-.p-img-13{background-image:url(PETSHOP/img-13.jpeg);}
-.p-img-14{background-image:url(PETSHOP/img-14.jpeg);}
-.p-img-15{background-image:url(PETSHOP/img-15.jpeg);}
-.p-img-16{background-image:url(PETSHOP/img-16.jpeg);}
-.p-img-17{background-image:url(PETSHOP/img-17.jpeg);}
-.p-img-18{background-image:url(PETSHOP/img-18.jpeg);}
-.p-img-19{background-image:url(PETSHOP/img-19.jpeg);}
-.p-img-20{background-image:url(PETSHOP/img-20.jpeg);}
-.p-img-21{background-image:url(PETSHOP/img-21.jpeg);}
-.p-img-22{background-image:url(PETSHOP/img-22.jpeg);}
-.p-img-23{background-image:url(PETSHOP/img-23.jpeg);}
-.p-img-24{background-image:url(PETSHOP/img-24.jpeg);}
-.p-img-25{background-image:url(PETSHOP/img-25.jpeg);}
-.p-img-26{background-image:url(PETSHOP/img-26.jpeg);}
-.p-img-27{background-image:url(PETSHOP/img-27.jpeg);}
-.p-img-28{background-image:url(PETSHOP/img-28.jpeg);}
-.p-img-29{background-image:url(PETSHOP/img-29.jpeg);}
-.p-img-30{background-image:url(PETSHOP/img-30.jpeg);}
-.p-img-31{background-image:url(PETSHOP/NEW\ IMG-1.jpeg);}
-.p-img-32{background-image:url(PETSHOP/NEW\ IMG-2.jpeg);}
-.p-img-33{background-image:url(PETSHOP/NEW\ IMG-3.jpeg);}
-.p-img-34{background-image:url(PETSHOP/NEW\ IMG-4.jpeg);}
-.p-img-35{background-image:url(PETSHOP/NEW\ IMG-5.jpeg);}
-.p-img-36{background-image:url(PETSHOP/NEW\ IMG-6.jpeg);}
-.p-img-37{background-image:url(PETSHOP/NEW\ IMG-7.jpeg);}
-.p-img-38{background-image:url(PETSHOP/NEW\ IMG-8.jpeg);}
-.p-img-39{background-image:url(PETSHOP/NEW\ IMG-9.jpeg);}
-.p-img-40{background-image:url(PETSHOP/NEW\ IMG-10.jpeg);}
-.p-img-41{background-image:url(PETSHOP/NEW\ IMG-11.jpeg);}
-
-
 .p-card::before {
     content: "";
     display: block;
@@ -1045,7 +980,7 @@ button a {
  
 .p-scroll-btn {
     position: absolute;
-    top: calc(50% - 27px);
+    top: calc(50% - 27px); /* recentered for the 2-row layout */
     width: 42px;
     height: 42px;
     border-radius: 50%;
@@ -1101,11 +1036,53 @@ button a {
     .p-card { transition: none; }
 }
  
-.p-card {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+/* =========================
+   INDIVIDUAL PHOTOS
+   Add a new p-img-N rule + matching <div class="p-card p-img-N"></div>
+   any time you add a photo — no other layout code needs to change.
+========================= */
+ 
+.p-img-1{ background-image:url(PETSHOP/img-30.jpeg); background-position: top; background-size: cover; background-repeat: no-repeat; }
+.p-img-2{ background-image:url(PETSHOP/img-2.jpeg); background-position: center -30px; background-size: cover; background-repeat: no-repeat; }
+.p-img-3{ background-image:url(PETSHOP/img-3.jpeg); background-position: top; background-size: cover; background-repeat: no-repeat; }
+.p-img-4{ background-image:url(PETSHOP/img-4.jpeg); background-position: top; background-size: cover; background-repeat: no-repeat; }
+.p-img-5{ background-image:url(PETSHOP/img-5.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-6{ background-image:url(PETSHOP/img-6.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-7{ background-image:url(PETSHOP/img-7.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-8{ background-image:url(PETSHOP/img-8.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-9{ background-image:url(PETSHOP/img-9.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-10{ background-image:url(PETSHOP/img-10.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-11{ background-image:url(PETSHOP/img-11.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-12{ background-image:url(PETSHOP/img-12.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-13{ background-image:url(PETSHOP/img-13.jpeg); background-position: center ; background-size: cover; background-repeat: no-repeat; }
+.p-img-14{ background-image:url(PETSHOP/img-14.jpeg); background-position: center -30px; background-size: cover; background-repeat: no-repeat; }
+.p-img-15{ background-image:url(PETSHOP/img-15.jpeg); background-position: center ; background-size: cover; background-repeat: no-repeat; }
+.p-img-16{ background-image:url(PETSHOP/img-16.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-17{ background-image:url(PETSHOP/img-17.jpeg); background-position: center -30px; background-size: cover; background-repeat: no-repeat; }
+.p-img-18{ background-image:url(PETSHOP/img-18.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-19{ background-image:url(PETSHOP/img-19.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-20{ background-image:url(PETSHOP/img-20.jpeg); background-position: center -60px; background-size: cover; background-repeat: no-repeat; }
+.p-img-21{ background-image:url(PETSHOP/img-21.jpeg); background-position: center -50px; background-size: cover; background-repeat: no-repeat; }
+.p-img-22{ background-image:url(PETSHOP/img-22.jpeg); background-position: 0; background-size: cover; background-repeat: no-repeat; }
+.p-img-23{ background-image:url(PETSHOP/img-23.jpeg); background-position: 0 -30px; background-size: cover; background-repeat: no-repeat; }
+.p-img-24{ background-image:url(PETSHOP/img-24.jpeg); background-position: center -60px; background-size: cover; background-repeat: no-repeat; }
+.p-img-25{ background-image:url(PETSHOP/img-25.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-26{ background-image:url(PETSHOP/img-26.jpeg); background-position: center -80px; background-size: cover; background-repeat: no-repeat; }
+.p-img-27{ background-image:url(PETSHOP/img-27.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-28{ background-image:url(PETSHOP/img-28.jpeg); background-position: bottom; background-size: cover; background-repeat: no-repeat; }
+.p-img-29{ background-image:url(PETSHOP/img-29.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-30{ background-image:url(PETSHOP/NEW\ IMG-1.jpeg); background-position: bottom; background-size: cover; background-repeat: no-repeat; }
+.p-img-31{ background-image:url(PETSHOP/NEW\ IMG-2.jpeg); background-position: top; background-size: cover; background-repeat: no-repeat; }
+.p-img-32{ background-image:url(PETSHOP/NEW\ IMG-3.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-33{ background-image:url(PETSHOP/NEW\ IMG-4.jpeg); background-position: top; background-size: cover; background-repeat: no-repeat; }
+.p-img-34{ background-image:url(PETSHOP/NEW\ IMG-5.jpeg); background-position: top; background-size: cover; background-repeat: no-repeat; }
+.p-img-35{ background-image:url(PETSHOP/NEW\ IMG-6.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-36{ background-image:url(PETSHOP/NEW\ IMG-7.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-37{ background-image:url(PETSHOP/NEW\ IMG-8.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-38{ background-image:url(PETSHOP/NEW\ IMG-9.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-39{ background-image:url(PETSHOP/NEW\ IMG-10.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-40{ background-image:url(PETSHOP/NEW\ IMG-11.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.p-img-41{ background-image:url(PETSHOP/NEW\ IMG-12.jpeg); background-position: center; background-size: cover; background-repeat: no-repeat; }
 
 .contact {
     position: relative;
@@ -1125,8 +1102,8 @@ button a {
 .c-text h1 {
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    font-size: clamp(38px, 5vw, 52px);
-    color: #ffffff;
+    font-size: clamp(32px, 4.5vw, 46px);
+    color: var(--surface);
     letter-spacing: 1px;
     position: relative;
     display: inline-block;
@@ -1212,7 +1189,7 @@ button a {
     flex: 1 1 320px;
     min-height: 380px;
     border-radius: 18px;
-    background-image: url("PETSHOP/img-2.jpeg");
+    background-image: url(PETSHOP/img-2.jpeg);
     background-size: cover;
     background-position: center -70px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -1269,7 +1246,7 @@ button a {
 
 @media (max-width: 720px) {
     .hero {
-        padding-top: calc(var(--nav-height) - 12px);
+        padding-top: calc(var(--nav-height) + 1rem);
     }
     .hero-content {
         padding: 1rem;
@@ -1291,25 +1268,8 @@ button a {
 
 @media (max-width: 520px) {
     nav {
-        height: 64px;
-        padding: 0 1rem;
-    }
-    .sidebar {
-        width: 210px;
-        right: -210px;
-    }
-    nav .logo {
-        padding-top: 0;
-        align-items: center;
-    }
-    #logo1 {
-        top: 0;
-        width: 52px;
-        height: 52px;
-    }
-    #logo2 {
-        top: 0;
-        height: 36px;
+        height: auto;
+        padding: 0.75rem 1rem;
     }
     .hero-content h1 {
         font-size: 2rem;
@@ -1460,7 +1420,6 @@ button a {
 .social {
     width: 100dvw;
     height: auto;
-    min-height:0;
     background: var(--nav); /* #ddfaf8, same tint as your navbar */
     padding: 2rem 1.5rem;
     text-align: center;
@@ -1538,14 +1497,10 @@ button a {
     margin-bottom: 14px;
 }
 
-.footer-brand {
-    color: #ddfaf8;
-}
-
 .footer-brand p {
     font-size: 13.5px;
     line-height: 1.6;
-    color: #ddfaf8;
+    color: var(--accent);
     max-width: 300px;
 }
 
@@ -1557,21 +1512,16 @@ button a {
     font-weight: 400;
 }
 
-.footer-col {
-    color: #ddfaf8;
-}
-
 .footer-col ul {
     list-style: none;
 }
 
 .footer-col ul li {
     margin-bottom: 10px;
-    color: #ddfaf8;
 }
 
 .footer-col ul li a {
-    color: #ddfaf8;
+    color: var(--accent);
     text-decoration: none;
     font-size: 13.5px;
     transition: color 0.15s ease;
