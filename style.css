@@ -988,6 +988,12 @@ button a {
     display: block;
     cursor: zoom-in;
     transition: transform 0.2s ease-in-out;
+    appearance: none;
+    font: inherit;
+}
+.p-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 .p-card::before {
     content: "";

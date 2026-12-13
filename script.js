@@ -4,7 +4,7 @@ const sidebar = document.querySelector('.sidebar');
     hamburger.addEventListener('click', () => {
         sidebar.classList.toggle('active');
     });
-const testimonials = [
+let testimonials = [
     { name: "Namya Gala", img: "PETSHOP/img-4.jpeg",
       review: "Loved the service by both brothers.Loki enjoyed the environment of the studio. Its very calm.Will visit again" },
     { name: "Mehul Gosalia", img: "PETSHOP/img-4.jpeg",
@@ -46,36 +46,72 @@ const testimonials = [
 ];
  
 const track = document.getElementById('marqueeTrack');
- 
-function tCardHTML(t, idx) {
-    return `
-    <article class="t-card" data-idx="${idx}">
-        <div class="t-card-top">
-            <div>
-                <div class="t-name">${t.name}</div>
-                ${t.pet ? `<div class="t-pet">${t.pet}</div>` : ''}
-            </div>
-        </div>
-        <p class="t-review">${t.review}</p>
-        <button class="t-more" aria-label="Read full testimonial">&bull;&bull;&bull;</button>
-    </article>`;
+
+function createTestimonialCard(testimonial, idx) {
+    const card = document.createElement('article');
+    card.className = 't-card';
+    card.dataset.idx = idx;
+
+    const top = document.createElement('div');
+    top.className = 't-card-top';
+    const details = document.createElement('div');
+    const name = document.createElement('div');
+    name.className = 't-name';
+    name.textContent = testimonial.name;
+    details.appendChild(name);
+
+    if (testimonial.pet) {
+        const pet = document.createElement('div');
+        pet.className = 't-pet';
+        pet.textContent = testimonial.pet;
+        details.appendChild(pet);
+    }
+
+    top.appendChild(details);
+    card.appendChild(top);
+
+    const review = document.createElement('p');
+    review.className = 't-review';
+    review.textContent = testimonial.review;
+    card.appendChild(review);
+
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 't-more';
+    more.setAttribute('aria-label', 'Read full testimonial');
+    more.textContent = '\u2022\u2022\u2022';
+    card.appendChild(more);
+
+    return card;
 }
- 
-if (track) {
-    // render twice back-to-back for a seamless loop
-    track.innerHTML = testimonials.map(tCardHTML).join('') + testimonials.map(tCardHTML).join('');
- 
-    // speed the testimonial marquee up a bit
-    track.style.setProperty('--marquee-duration', `${Math.max(20, testimonials.length * 4)}s`);
- 
-    // show the ••• button only where the review text is actually clipped
-    function checkTestimonialOverflow() {
-        track.querySelectorAll('.t-card').forEach(card => {
-            const p = card.querySelector('.t-review');
-            const btn = card.querySelector('.t-more');
-            btn.classList.toggle('show', p.scrollHeight > p.clientHeight + 1);
+
+function checkTestimonialOverflow() {
+    if (!track) return;
+
+    track.querySelectorAll('.t-card').forEach(card => {
+        const review = card.querySelector('.t-review');
+        const button = card.querySelector('.t-more');
+        button.classList.toggle('show', review.scrollHeight > review.clientHeight + 1);
+    });
+}
+
+function renderTestimonials(items) {
+    if (!track || !items.length) return;
+
+    testimonials = items;
+    const fragment = document.createDocumentFragment();
+    for (let copy = 0; copy < 2; copy += 1) {
+        items.forEach((testimonial, idx) => {
+            fragment.appendChild(createTestimonialCard(testimonial, idx));
         });
     }
+    track.replaceChildren(fragment);
+    track.style.setProperty('--marquee-duration', `${Math.max(20, items.length * 4)}s`);
+    requestAnimationFrame(checkTestimonialOverflow);
+}
+
+if (track) {
+    renderTestimonials(testimonials);
     window.addEventListener('load', checkTestimonialOverflow);
     window.addEventListener('resize', checkTestimonialOverflow);
  
@@ -134,10 +170,72 @@ if (track) {
             if (!match) return;
     
             lightboxImg.src = match[1];
-            lightboxImg.alt = "Furry Foots gallery photo";
+            lightboxImg.alt = card.getAttribute('aria-label') || "Furry Foots gallery photo";
             openOverlay(lightbox);
         });
     }
+
+    const SANITY_PROJECT_ID = '6c3osizq';
+    const SANITY_DATASET = 'production';
+    const SANITY_API_VERSION = '2026-02-01';
+
+    async function loadSanityContent() {
+        const endpoint = new URL(
+            `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}`
+        );
+        endpoint.searchParams.set(
+            'query',
+            '*[_type in ["galleryImage", "testimonial"]] | order(sortOrder asc, _createdAt asc){_id, _type, reviewerName, petName, review, alt, objectPosition, "imageUrl": image.asset->url}'
+        );
+        endpoint.searchParams.set('perspective', 'published');
+
+        const response = await fetch(endpoint);
+        if (!response.ok) {
+            throw new Error(`Sanity query failed with HTTP ${response.status}`);
+        }
+
+        const payload = await response.json();
+        if (!Array.isArray(payload.result)) {
+            throw new Error('Sanity query returned an invalid result');
+        }
+
+        const images = payload.result.filter(
+            item => item._type === 'galleryImage' && typeof item.imageUrl === 'string' && typeof item.alt === 'string'
+        );
+        const reviews = payload.result
+            .filter(
+                item => item._type === 'testimonial' && typeof item.reviewerName === 'string' && typeof item.review === 'string'
+            )
+            .map(item => ({name: item.reviewerName, pet: item.petName, review: item.review}));
+
+        if (images.length) renderGallery(images);
+        if (reviews.length) renderTestimonials(reviews);
+    }
+
+    function renderGallery(images) {
+        const gallery = document.getElementById('petImgContainer');
+        if (!gallery) return;
+
+        const fragment = document.createDocumentFragment();
+        images.forEach(image => {
+            if (!image.imageUrl.startsWith('https://cdn.sanity.io/')) return;
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'p-card';
+            card.setAttribute('aria-label', image.alt);
+            card.style.backgroundImage = `url("${image.imageUrl}")`;
+            if (typeof image.objectPosition === 'string') {
+                card.style.backgroundPosition = image.objectPosition;
+            }
+            fragment.appendChild(card);
+        });
+        gallery.replaceChildren(fragment);
+    }
+
+    loadSanityContent().catch(error => {
+        console.error('Unable to load published Sanity content; keeping the local page content.', error);
+    });
 
 const footerYear = document.getElementById('footerYear');
 if (footerYear) {
